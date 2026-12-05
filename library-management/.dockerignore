@@ -1,0 +1,9 @@
+.git
+.gitignore
+.venv
+__pycatch__
+tests
+.coverage
+htmlcov
+*.pyc
+.pytest_cache
