@@ -1,7 +1,7 @@
 .git
 .gitignore
 .venv
-__pycatch__
+__pycache__
 tests
 .coverage
 htmlcov
