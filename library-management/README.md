@@ -81,6 +81,36 @@ is also absent, so R19 is only partially satisfied by this enhancement.
 
 ## Tests
 
+Use Python 3.12. Run these commands from the `library-management` folder.
+
 ```bash
-pytest
+python -m pip install -r requirements.txt
+python -m pytest --ignore=tests/e2e
 ```
+
+## Browser tests
+
+Install Chromium once.
+
+```bash
+python -m playwright install chromium
+```
+
+Start the app with `python -m flask --app run run`. In a second terminal,
+run `python -m pytest tests/e2e -v --headed`.
+
+## Docker
+
+Install Docker Engine and stop the local Flask server before starting the
+container. The app runs on port 5000.
+
+```bash
+docker build -t cisc327-a4 .
+docker run -d --rm --name cisc327-a4 -p 5000:5000 cisc327-a4
+python -m pytest tests/e2e -v --headed
+docker stop cisc327-a4
+```
+
+Open http://127.0.0.1:5000 in your browser to check the app. On Linux, use
+`sudo` for Docker commands if your setup requires it. The app stores data
+in memory, so the data is lost when the container stops.
